@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-app
+  namespace: prod
+  labels:
+    app: web-app
+    env: prod
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web-app
+      env: prod
+  template:
+    metadata:
+      labels:
+        app: web-app
+        env: prod
+    spec:
+      containers:
+        - name: web-app-container
+          image: vaishudev/qrcodecreationproject:latest # Replace with your app image if needed
+          ports:
+            - containerPort: 80
+          envFrom:
+            - configMapRef:
+                name: app-config
+            - secretRef:
+                name: app-secret
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"

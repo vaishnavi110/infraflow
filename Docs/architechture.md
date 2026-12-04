@@ -54,3 +54,10 @@ flowchart LR
     GRAFANA -->|"alerts"| PAGER
     MGR -->|"views cost, uptime, incidents"| GRAFANA
 ```
+
+**How to read this diagram**
+- **Users:** Ops, Developers and Managers log in through GitHub OAuth and reach the API via the load balancer.
+- **Delivery:** Developers push to GitHub; Actions builds and pushes images to GHCR; ArgoCD deploys them to Kubernetes.
+- **Infrastructure:** Terraform provisions AWS (VPC, EKS, RDS, S3, ALB).
+- **Observability:** The API sends metrics to Grafana Cloud, which alerts through PagerDuty. Pipeline results go to Slack.
+- **Security:** RBAC on the API, secrets in Vault or Secrets Manager, and audit logs.
